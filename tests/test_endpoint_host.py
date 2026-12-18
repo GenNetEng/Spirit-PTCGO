@@ -1,3 +1,5 @@
+import importlib
+import os
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -29,6 +31,31 @@ class EndpointHostTests(unittest.TestCase):
         with mock.patch.object(config, "PUBLIC_HOST", "play.example"), \
              mock.patch.object(config, "ENDPOINT_FROM_DIALED_ADDR", False):
             self.assertEqual(_handler("172.17.0.1")._endpoint_host(), "play.example")
+
+
+class EndpointFlagParsingTests(unittest.TestCase):
+    def _flag(self, value):
+        env = {k: v for k, v in os.environ.items() if k != "SPIRIT_ENDPOINT_FROM_DIALED_ADDR"}
+        if value is not None:
+            env["SPIRIT_ENDPOINT_FROM_DIALED_ADDR"] = value
+        try:
+            with mock.patch.dict(os.environ, env, clear=True):
+                return importlib.reload(config).ENDPOINT_FROM_DIALED_ADDR
+        finally:
+            importlib.reload(config)
+
+    def test_unset_defaults_on(self):
+        self.assertTrue(self._flag(None))
+
+    def test_off_spellings(self):
+        for v in ("0", "false", "False", " no ", "OFF"):
+            with self.subTest(v=v):
+                self.assertFalse(self._flag(v))
+
+    def test_on_spellings(self):
+        for v in ("1", "true", "yes", "on"):
+            with self.subTest(v=v):
+                self.assertTrue(self._flag(v))
 
 
 if __name__ == "__main__":

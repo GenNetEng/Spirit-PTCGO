@@ -87,6 +87,20 @@ The reason is that the login handshake redirects the client to a follow-up addre
 > **Hosting on a VPS?** Follow the [nginx deployment guide](deploy/README.md).
 > nginx is not needed for local development.
 
+## Docker
+
+The image contains server code only. **Card art is never in the repo or the image**: supply it as a
+directory and it is bind-mounted read-only. `docker compose up` fails if the directory is missing.
+
+```sh
+SPIRIT_CARDS_DIR=/path/to/cards docker compose up -d --build   # default: ./spirit/assets/cards
+```
+
+Ports 8000 (HTTP) and 39389 (TCP) bind to 127.0.0.1 only. Set `SPIRIT_PUBLIC_HOST` for remote play.
+The image sets `SPIRIT_ENDPOINT_FROM_DIALED_ADDR=0` so clients behind container NAT are always sent
+`SPIRIT_PUBLIC_HOST`. On first start the entrypoint seeds a test account (`brandon` / `password`);
+change it before exposing the server beyond loopback.
+
 ## Custom Card Creation
 
 SpiritPTCGO supports a modular card injection system. You add a custom card by dropping an image and a python script into the designated folders, and the server handles the Unity AssetBundle generation automatically on startup. A card is two things: a **data definition** (its name, HP, cost, weakness, etc.) and, if you want it to actually *do* something in a match, a bit of **scripted behavior**. We'll cover both.
