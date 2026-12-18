@@ -242,7 +242,8 @@ spirit/assets/bundleCache/foil_masks/
 !spirit/assets/bundleCache/en_US_LandingPage_CRR80_3/**
 !spirit/assets/bundleCache/en_US_LandingPage_CRR87_3/
 !spirit/assets/bundleCache/en_US_LandingPage_CRR87_3/**
-!spirit/assets/cards/
+# Card art is never committed or baked into images; it is supplied at runtime (volume/mount).
+spirit/assets/cards/
 # Static localization reference data must ship with the repo (server loads it at
 # startup; a git-clone deploy has no other source). Runtime account/user DBs stay ignored.
 !spirit/database/game_data/LocalizationDB-UTF8.db
