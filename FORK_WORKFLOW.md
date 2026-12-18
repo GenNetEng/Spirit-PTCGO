@@ -34,8 +34,12 @@ Docs, launcher-specific routes upstream rejected, fork notes, CI tweaks.
 - Upstream to `main`: fast-forward after each `git fetch upstream`.
 - `main` to `gennet/main`: PR from `sync/main-<date>` (a branch off `gennet/main` with `main` merged in). Resolve conflicts on that branch, not on `gennet/main`.
 
-## Tags
-Tag on `gennet/main` only, after a merge the owner approved: `gennet-v<MAJOR>.<MINOR>.<PATCH>`, annotated, with a one-line note of what changed since the last tag. Tags are never pushed to upstream.
+## Tags and changelog
+- Tag on `gennet/main` only, after a merge the owner approved: `gennet-v<MAJOR>.<MINOR>.<PATCH>`, annotated, never pushed upstream.
+- The tag name stays plain. The tag message records the upstream base: `upstream Bratah123/Spirit-PTCGO@<sha>, client <version>`, plus a one-line note of what changed since the last tag.
+- `CHANGELOG.md` (fork-only, Keep a Changelog) lists fork changes under `[Unreleased]` as PRs merge. At tagging, rename `[Unreleased]` to the tag and date, and add its `Upstream base:` line.
+- Every upstream sync adds an `Upstream sync` entry: `old..new` shas, commit count, notable items (client version, routes, config, schema, anything touching files this fork changed), and conflicts resolved. Upstream has no tags, so shas are the version.
+- Work PRs add their line to `[Unreleased]`; the tag PR does the rename.
 
 ## Commit and PR conventions
 - Match upstream's prefix style in commit subjects (`FIX:`, `REFACT:`, `DOCS:`) and use its PR template (`.github/pull_request_template.md`).
