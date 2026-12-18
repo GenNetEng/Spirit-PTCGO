@@ -10,19 +10,19 @@ This fork (`GenNetEng/Spirit-PTCGO`) tracks upstream (`Bratah123/Spirit-PTCGO`) 
 ## Branches
 | Branch | Holds | Who changes it |
 |---|---|---|
-| `main` | Upstream `main` plus changes we want upstream to take. | PR only. |
+| `main` | Upstream `main` plus changes going upstream. Source of every upstream PR. | PR only. |
 | `gennet/main` | Everything in `main` plus fork-only changes. Tags go here. | PR only. |
 | feature branches | One change each. Short-lived, deleted after merge. | The author. |
 
 Rules for both long-lived branches: no direct pushes, no force pushes, merge only after the owner approves that merge.
 
-## Pattern A: change that upstream could take
+## Pattern A: change going upstream
 Code fixes, new routes, tests.
 1. Sync first: `git fetch upstream`, then update `main` from `upstream/main` (fast-forward only).
 2. Branch off `main`: `git checkout -b feat/<slug> main`. The change must stand alone and include its tests. Keep it free of fork-only files (like this one).
 3. MR 1: PR `feat/<slug>` into `main` (fork), reviewed and merged on approval.
 4. MR 2: bring that into `gennet/main`. Merge `main` into a branch off `gennet/main` named `sync/<slug>`, then PR `sync/<slug>` into `gennet/main`. Do not cherry-pick unless the commit is self-contained.
-5. Optionally send the same `feat/<slug>` branch upstream: PR from `GenNetEng:feat/<slug>` to `Bratah123:main`. If upstream declines, nothing is lost: the change is already in `gennet/main`.
+5. Send upstream: open a PR from `GenNetEng:main` to `Bratah123:main` (`gh pr create --repo Bratah123/Spirit-PTCGO --base main --head GenNetEng:main`). It carries every commit on fork `main` that upstream lacks, so `main` may only ever hold changes meant for upstream. If upstream declines a change, revert it on `main` (PR), and it stays in `gennet/main`.
 
 ## Pattern B: change only for this fork
 Docs, launcher-specific routes upstream rejected, fork notes, CI tweaks.
