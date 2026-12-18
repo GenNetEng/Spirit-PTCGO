@@ -1,0 +1,27 @@
+.git
+.github
+.vscode
+venv
+**/__pycache__
+*.pyc
+# Card art must never enter an image; supplied at runtime.
+spirit/assets/cards
+spirit/assets/generatedBundleCache
+# Local state
+*.db
+*.db-shm
+*.db-wal
+server.crt
+server.key
+# Not needed to run
+gallery
+tests
+docs
+sql
+tools
+deploy
+run.sh
+run.bat
+*.md
+Dockerfile
+compose.yaml

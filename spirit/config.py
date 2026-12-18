@@ -7,6 +7,11 @@ import os
 # when the client runs on the same machine as the server.
 PUBLIC_HOST = os.environ.get("SPIRIT_PUBLIC_HOST", "127.0.0.1")
 
+# Private/LAN clients are told to reconnect to the address they dialed. Behind container or
+# Kubernetes NAT that address is internal and unreachable, so set SPIRIT_ENDPOINT_FROM_DIALED_ADDR=0
+# to always hand back PUBLIC_HOST instead.
+ENDPOINT_FROM_DIALED_ADDR = os.environ.get("SPIRIT_ENDPOINT_FROM_DIALED_ADDR", "1").strip().lower() not in ("0", "false", "no", "off")
+
 HTTP_PORT = int(os.environ.get("SPIRIT_HTTP_PORT", "8000"))
 TCP_PORT = int(os.environ.get("SPIRIT_TCP_PORT", "39389"))
 
