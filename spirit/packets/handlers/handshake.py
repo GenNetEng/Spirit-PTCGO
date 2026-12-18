@@ -17,6 +17,8 @@ class HandshakeHandler(BaseHandler):
 
     def _endpoint_host(self):
         """Loopback/LAN clients reconnect to the address they dialed (no NAT hairpin needed)."""
+        if not config.ENDPOINT_FROM_DIALED_ADDR:
+            return config.PUBLIC_HOST
         try:
             if ipaddress.ip_address(self.client.addr[0]).is_private:
                 return self.client.writer.get_extra_info("sockname")[0]
