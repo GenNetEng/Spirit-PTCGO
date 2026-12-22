@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO))
 from spirit.game.attributes import AttrID, CardType, PokemonStage  # noqa: E402
 from spirit.game.decks.validation import DeckValidator  # noqa: E402
 
-COMPARABLE = {"exact_size", "max_duplicates", "unknown_card"}
+COMPARABLE = {"exact_size", "max_duplicates", "unknown_card", "no_basic_pokemon"}
 
 
 class FakeCard:
@@ -42,7 +42,12 @@ class FakeCard:
                                "energy": CardType.ENERGY}[sup].value,
             AttrID.IS_SPECIAL_ENERGY: sup == "energy" and "basic_energy" not in sub,
         }
-        if sup == "pokemon":
+        if "v_union" in sub:
+            # Spirit models each V-UNION piece as a LEGEND_HALF card with its own number.
+            self.attrs[AttrID.CARD_TYPE] = CardType.LEGEND_HALF.value
+            self.attrs[AttrID.STAGE] = PokemonStage.VUNION.value
+            self.attrs[AttrID.COLLECTOR_NUMBER] = spec["id"]
+        elif sup == "pokemon":
             self.attrs[AttrID.STAGE] = (PokemonStage.BASIC if "basic" in sub
                                         else PokemonStage.STAGE1).value
 
@@ -68,6 +73,8 @@ def spirit_failures(deck, registry):
         elif kind == "MaxDuplicates":
             names = text.split("name: ", 1)[1].rstrip(".").split(", ")
             out += [{"type": "max_duplicates", "name": n} for n in names]
+        elif kind == "MustContain":
+            out.append({"type": "no_basic_pokemon"})
         elif kind == "MustNotContain":
             out += [{"type": "unknown_card", "id": g} for g in d["offendingArchetypeIDs"]]
         else:
@@ -84,6 +91,8 @@ def core_view(failures):
             keep.append({"type": "max_duplicates", "name": f["name"]})
         elif f["type"] == "unknown_card":
             keep.append({"type": "unknown_card", "id": f["id"]})
+        elif f["type"] == "no_basic_pokemon":
+            keep.append({"type": "no_basic_pokemon"})
     return keep
 
 
