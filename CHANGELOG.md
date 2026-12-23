@@ -6,6 +6,9 @@ Release tags: `gennet-vMAJOR.MINOR.PATCH` on `gennet/main`. See `FORK_WORKFLOW.m
 
 ## [Unreleased]
 
+### Fixed
+- V-UNION pieces share one 4-copy limit by card name, not one per piece (rulebook Appendix 11). Saved decks with more than 4 of one V-UNION are now flagged `MaxDuplicates`. Also an upstream candidate (#17).
+
 ## [gennet-v0.1.0] - 2026-12-18
 - Upstream base: `Bratah123/Spirit-PTCGO@633f5e0` ("V-UNIONs list all their attacks in the overflow list (#307)"), game client 2.95.0.5815.
 
